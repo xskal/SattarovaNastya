@@ -3,420 +3,629 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Родителям | Сайт учителя физической культуры — Саттарова А.В.</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Родителям - Саттарова А.В.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #e74c3c;
-            --primary-dark: #c0392b;
-            --secondary: #2ecc71;
-            --accent: #3498db;
-            --dark: #2c3e50;
-            --light: #f8f9fa;
-            --gray: #95a5a6;
-            --transition: all 0.4s ease;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
         }
-
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e5e7eb;
+        }
+        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--white);
+            color: var(--text);
             line-height: 1.6;
-            color: #34495e;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
-            overflow-x: hidden;
+            min-height: 100vh;
         }
-
-        .header {
-            background: linear-gradient(120deg, var(--dark), #1a252f);
-            color: white;
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        }
-
-        .header::before,
-        .header::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            z-index: 0;
-        }
-
-        .header::before {
-            top: -100px;
-            right: -100px;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(231,76,60,0.15) 0%, transparent 70%);
-        }
-
-        .header::after {
-            bottom: -120px;
-            left: -80px;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(46,204,113,0.1) 0%, transparent 70%);
-        }
-
-        .header-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
+        
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 0 20px;
         }
-
-        .header h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.2);
-        }
-
-        .nav {
-            background: white;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        
+        /* Навигация */
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 100;
         }
-
-        .nav ul {
-            list-style: none;
+        
+        .nav-container {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 0;
-            margin: 0;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-
-        .nav li {
-            margin: 0;
-        }
-
-        .nav a {
-            display: block;
-            padding: 1rem 1.3rem;
-            font-weight: 600;
-            color: var(--dark);
+        
+        .nav-logo a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
             text-decoration: none;
-            transition: var(--transition);
-            position: relative;
-            font-size: 1.05rem;
         }
-
-        .nav a::after {
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 3px;
+            left: 0;
+            width: 100%;
+            height: 2px;
             background: var(--primary);
-            border-radius: 2px;
-            transition: var(--transition);
-            transform: translateX(-50%);
         }
-
-        .nav a:hover {
-            color: var(--primary);
+        
+        /* Основной контент */
+        .main-content {
+            padding: 3rem 0;
         }
-
-        .nav a[href="parents.html"] {
-            color: var(--primary);
-        }
-
-        .nav a[href="parents.html"]::after {
-            width: 60%;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 2.5rem auto;
-            padding: 0 1.5rem;
-        }
-
+        
         .section {
-            background: white;
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: var(--transition);
+            padding: 2rem 0;
         }
-
-        .section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-        }
-
+        
         .section-title {
-            font-size: 1.8rem;
-            color: var(--dark);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text);
+        }
+        
+        .category-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-card h2 {
+            color: var(--text);
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 0.5rem;
         }
-
-        .section-title i {
-            color: var(--primary);
-            background: rgba(231, 76, 60, 0.1);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Списки с иконками */
-        .checklist {
-            list-style: none;
+        
+        /* Спортивная одежда */
+        .clothing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
             margin-top: 1rem;
         }
-
-        .checklist li {
-            padding: 0.6rem 0 0.6rem 2.5rem;
-            position: relative;
-            border-bottom: 1px dashed #eee;
+        
+        .clothing-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 1.5rem;
         }
-
-        .checklist li:last-child {
-            border-bottom: none;
+        
+        .clothing-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
         }
-
-        .checklist li::before {
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 1.6rem;
-            height: 1.6rem;
-            background: var(--secondary);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
+        
+        .clothing-card ul {
+            color: var(--text);
+            padding-left: 1.5rem;
         }
-
-        .checklist li.allow::before { content: "✓"; }
-        .checklist li.warn::before { content: "!"; background: #f39c12; }
-        .checklist li.deny::before { content: "✗"; background: var(--primary); }
-
+        
+        .clothing-card li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Советы по двигательной активности */
+        .activity-tips {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .tip-item {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .tip-item h4 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        
         /* Режим дня */
         .schedule-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1.2rem 0;
+            margin: 1rem 0;
+            font-size: 0.9rem;
         }
-
+        
         .schedule-table th,
         .schedule-table td {
-            padding: 12px;
+            border: 1px solid #ddd;
+            padding: 0.75rem;
             text-align: left;
-            border-bottom: 1px solid #eee;
         }
-
+        
         .schedule-table th {
-            background: var(--dark);
+            background: var(--primary);
             color: white;
-            width: 35%;
+            font-weight: 600;
         }
-
+        
         .schedule-table tr:nth-child(even) {
-            background: #fafafa;
+            background: #f8f9fa;
         }
-
-        /* Карточки советов */
-        .tips-grid {
+        
+        /* Профилактика */
+        .prevention-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
-            margin-top: 1.5rem;
+            margin-top: 1rem;
         }
-
-        .tip-card {
-            background: #f9f9f9;
-            border-radius: 10px;
+        
+        .prevention-card {
+            background: #fef7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
             padding: 1.5rem;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-            border-top: 4px solid var(--accent);
         }
-
-        .tip-card h3 {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        
+        .prevention-card h4 {
+            color: #ea580c;
             margin-bottom: 1rem;
-            color: var(--dark);
         }
-
-        .tip-card h3 i {
-            color: var(--accent);
-        }
-
-        .tip-card ul {
+        
+        .prevention-card ul {
+            color: var(--text);
             padding-left: 1.5rem;
         }
-
-        .tip-card li {
-            margin-bottom: 0.6rem;
+        
+        .prevention-card li {
+            margin-bottom: 0.5rem;
         }
-
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            background: var(--dark);
-            color: #bdc3c7;
-            margin-top: 3rem;
+        
+        /* Закаливание */
+        .hardening-steps {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
         }
-
+        
+        .step-item {
+            background: #f0fdf4;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #16a34a;
+        }
+        
+        .step-item h4 {
+            color: #15803d;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Адаптивность */
         @media (max-width: 768px) {
-            .tips-grid { grid-template-columns: 1fr; }
-            .nav ul { flex-direction: column; }
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .clothing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .prevention-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-table {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .schedule-table {
+                font-size: 0.7rem;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.5rem;
+            }
         }
     </style>
 </head>
 <body>
-
-    <header class="header">
-        <div class="header-content">
-            <h1>Родителям</h1>
-            <p>Памятки и рекомендации по здоровью и физическому развитию детей</p>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Саттарова А.В.</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="methodology.html" class="nav-link">Методики</a></li>
+                <li><a href="students.html" class="nav-link">Ученикам</a></li>
+                <li><a href="parents.html" class="nav-link active">Родителям</a></li>
+                <li><a href="documents.html" class="nav-link">Документы</a></li>
+                <li><a href="gallery.html" class="nav-link">Галерея</a></li>
+                <li><a href="guestbook.html" class="nav-link">Вопросы</a></li>
+            </ul>
         </div>
-    </header>
-
-    <nav class="nav">
-        <ul>
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="methods.html">Методическая копилка</a></li>
-            <li><a href="students.html">Обучающимся</a></li>
-            <li><a href="parents.html" class="active">Родителям</a></li>
-            <li><a href="laws.html">Нормативы</a></li>
-            <li><a href="gallery.html">Фото и видео</a></li>
-            <li><a href="guestbook.html">Гостевая</a></li>
-        </ul>
     </nav>
 
-    <div class="container">
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="section-title">Родителям</h1>
+            
+            <div class="category-grid">
+                <!-- Памятка о спортивной одежде -->
+                <div class="category-card">
+                    <h2>👕 Памятка о спортивной одежде и обуви</h2>
+                    <div class="clothing-grid">
+                        <div class="clothing-card">
+                            <h4>Спортивная форма для зала</h4>
+                            <ul>
+                                <li>Футболка или спортивная майка</li>
+                                <li>Шорты или спортивные штаны</li>
+                                <li>Носки хлопчатобумажные</li>
+                                <li>Сменная обувь для зала</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="clothing-card">
+                            <h4>Требования к обуви</h4>
+                            <ul>
+                                <li>Кроссовки с белой подошвой</li>
+                                <li>Удобная колодка</li>
+                                <li>Фиксированная пятка</li>
+                                <li>Амортизирующая подошва</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="clothing-card">
+                            <h4>Для уличных занятий</h4>
+                            <ul>
+                                <li>Спортивный костюм по погоде</li>
+                                <li>Ветровка в прохладную погоду</li>
+                                <li>Кепка или панама от солнца</li>
+                                <li>Утепленные кроссовки</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="clothing-card">
+                            <h4>Запрещенные вещи</h4>
+                            <ul>
+                                <li>Джинсы и обычная одежда</li>
+                                <li>Обувь на каблуке</li>
+                                <li>Украшения и часы</li>
+                                <li>Одежда с металлическими элементами</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
 
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-tshirt"></i> Спортивная одежда и обувь</h2>
-            <p><strong>Обязательно на уроке физической культуры:</strong></p>
-            <ul class="checklist">
-                <li class="allow">Футболка (хлопковая, не просвечивающая)</li>
-                <li class="allow">Шорты или спортивные брюки</li>
-                <li class="allow">Сменная спортивная обувь (кроссовки на нескользящей подошве)</li>
-                <li class="allow">Толстовка/кофта (по сезону)</li>
-                <li class="deny">Джинсы, юбки, платья</li>
-                <li class="deny">Обувь без замены (уличная, на каблуке, сланцы)</li>
-                <li class="warn">Рюкзак с двумя лямками (вес не более 10–15% от массы ребёнка)</li>
-            </ul>
-        </section>
+                <!-- Советы по двигательной активности -->
+                <div class="category-card">
+                    <h2>💪 Советы по организации двигательной активности</h2>
+                    <div class="activity-tips">
+                        <div class="tip-item">
+                            <h4>Ежедневная активность</h4>
+                            <p>Ребенок должен двигаться не менее 60 минут в день. Это могут быть прогулки, активные игры, спортивные секции.</p>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <h4>Утренняя зарядка</h4>
+                            <p>Приучайте ребенка к ежедневной утренней зарядке. 10-15 минут упражнений помогут проснуться и подготовиться к учебному дню.</p>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <h4>Активные игры</h4>
+                            <p>Поощряйте подвижные игры на свежем воздухе: футбол, бадминтон, катание на велосипеде, роликах.</p>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <h4>Семейные активности</h4>
+                            <p>Совместные прогулки, походы, катание на лыжах или коньках укрепляют здоровье и семейные отношения.</p>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <h4>Ограничение сидячего времени</h4>
+                            <p>Ограничивайте время за компьютером и телевизором до 1-2 часов в день.</p>
+                        </div>
+                    </div>
+                </div>
 
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-running"></i> Двигательная активность ребёнка</h2>
-            <p>✅ Ребёнок должен двигаться **не менее 60 минут в день** (по рекомендациям ВОЗ).</p>
-            <div class="tip-card">
-                <h3><i class="fas fa-lightbulb"></i> Советы</h3>
-                <ul>
-                    <li><strong>Игры на свежем воздухе</strong> — прятки, догонялки, велосипед, скакалка.</li>
-                    <li><strong>Семейные активности</strong> — прогулки, походы, катание на роликах/лыжах.</li>
-                    <li><strong>Спорт в секции</strong> — 2–3 раза в неделю (плавание, гимнастика, ОФП).</li>
-                    <li><strong>Не заменяйте движение гаджетами</strong> — ограничьте экранное время до 1–1.5 ч/день.</li>
-                </ul>
+                <!-- Режим дня школьника -->
+                <div class="category-card">
+                    <h2>⏰ Режим дня школьника</h2>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Время</th>
+                                <th>Младшие классы (1-4)</th>
+                                <th>Средние классы (5-9)</th>
+                                <th>Старшие классы (10-11)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>7:00 - 7:30</td>
+                                <td>Подъем, утренний туалет</td>
+                                <td>Подъем, утренний туалет</td>
+                                <td>Подъем, утренний туалет</td>
+                            </tr>
+                            <tr>
+                                <td>7:30 - 8:00</td>
+                                <td>Утренняя зарядка</td>
+                                <td>Утренняя зарядка</td>
+                                <td>Утренняя зарядка</td>
+                            </tr>
+                            <tr>
+                                <td>8:00 - 8:30</td>
+                                <td>Завтрак</td>
+                                <td>Завтрак</td>
+                                <td>Завтрак</td>
+                            </tr>
+                            <tr>
+                                <td>14:00 - 15:00</td>
+                                <td>Обед, отдых</td>
+                                <td>Обед, отдых</td>
+                                <td>Обед, отдых</td>
+                            </tr>
+                            <tr>
+                                <td>15:00 - 17:00</td>
+                                <td>Прогулка, игры на воздухе</td>
+                                <td>Прогулка, спортивная секция</td>
+                                <td>Прогулка, спортивная секция</td>
+                            </tr>
+                            <tr>
+                                <td>17:00 - 19:00</td>
+                                <td>Выполнение уроков</td>
+                                <td>Выполнение уроков</td>
+                                <td>Выполнение уроков</td>
+                            </tr>
+                            <tr>
+                                <td>19:00 - 21:00</td>
+                                <td>Ужин, свободное время</td>
+                                <td>Ужин, свободное время</td>
+                                <td>Ужин, свободное время</td>
+                            </tr>
+                            <tr>
+                                <td>21:00 - 22:00</td>
+                                <td>Подготовка ко сну</td>
+                                <td>Подготовка ко сну</td>
+                                <td>Подготовка ко сну</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Профилактика нарушений осанки -->
+                <div class="category-card">
+                    <h2>🚶‍♀️ Профилактика нарушений осанки</h2>
+                    <div class="prevention-grid">
+                        <div class="prevention-card">
+                            <h4>Организация рабочего места</h4>
+                            <ul>
+                                <li>Стол и стул по росту ребенка</li>
+                                <li>Ноги должны касаться пола</li>
+                                <li>Спина прямая, локти на столе</li>
+                                <li>Расстояние до тетради 30-35 см</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <h4>Физические упражнения</h4>
+                            <ul>
+                                <li>Ежедневная утренняя гимнастика</li>
+                                <li>Упражнения для укрепления мышц спины</li>
+                                <li>Плавание 2-3 раза в неделю</li>
+                                <li>Упражнения на растяжку</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <h4>Правила повседневной жизни</h4>
+                            <ul>
+                                <li>Спать на ортопедическом матрасе</li>
+                                <li>Носить ранец на двух плечах</li>
+                                <li>Не сидеть долго в одной позе</li>
+                                <li>Делать перерывы при работе за компьютером</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Профилактика заболеваний ОРЗ и ОРВИ -->
+                <div class="category-card">
+                    <h2>🤧 Профилактика заболеваний ОРЗ и ОРВИ</h2>
+                    <div class="prevention-grid">
+                        <div class="prevention-card">
+                            <h4>Общеукрепляющие меры</h4>
+                            <ul>
+                                <li>Сбалансированное питание</li>
+                                <li>Регулярные физические нагрузки</li>
+                                <li>Полноценный сон 8-10 часов</li>
+                                <li>Соблюдение режима дня</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <h4>Гигиенические правила</h4>
+                            <ul>
+                                <li>Частое мытье рук с мылом</li>
+                                <li>Проветривание помещений</li>
+                                <li>Влажная уборка дома</li>
+                                <li>Использование одноразовых платков</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <h4>В период эпидемий</h4>
+                            <ul>
+                                <li>Ограничение посещения людных мест</li>
+                                <li>Ношение защитной маски</li>
+                                <li>Промывание носа солевым раствором</li>
+                                <li>Прием витаминов по назначению врача</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Профилактика плоскостопия -->
+                <div class="category-card">
+                    <h2>👣 Профилактика плоскостопия</h2>
+                    <div class="prevention-grid">
+                        <div class="prevention-card">
+                            <h4>Правильная обувь</h4>
+                            <ul>
+                                <li>Обувь по размеру с небольшим запасом</li>
+                                <li>Жесткий задник</li>
+                                <li>Гибкая подошва</li>
+                                <li>Невысокий каблук 1-1,5 см</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <h4>Упражнения для стоп</h4>
+                            <ul>
+                                <li>Ходьба на носках и пятках</li>
+                                <li>Захват мелких предметов пальцами ног</li>
+                                <li>Катание мячика стопами</li>
+                                <li>Ходьба босиком по неровным поверхностям</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <h4>Общие рекомендации</h4>
+                            <ul>
+                                <li>Контроль веса ребенка</li>
+                                <li>Регулярные физические нагрузки</li>
+                                <li>Массаж стоп</li>
+                                <li>Плавание и велосипед</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Закаливание в семье -->
+                <div class="category-card">
+                    <h2>🌊 Закаливание в семье</h2>
+                    <div class="hardening-steps">
+                        <div class="step-item">
+                            <h4>Воздушные ванны</h4>
+                            <p>Начинать с 15-20 минут при температуре 20-22°C, постепенно увеличивая время. Проводить в хорошо проветренном помещении.</p>
+                        </div>
+                        
+                        <div class="step-item">
+                            <h4>Прогулки на свежем воздухе</h4>
+                            <p>Ежедневные прогулки не менее 2 часов в любую погоду. Одежда должна соответствовать температуре, не допуская перегрева.</p>
+                        </div>
+                        
+                        <div class="step-item">
+                            <h4>Водные процедуры</h4>
+                            <p>Начинать с умывания прохладной водой, затем переходить к обтираниям влажным полотенцем и контрастному душу.</p>
+                        </div>
+                        
+                        <div class="step-item">
+                            <h4>Солнечные ванны</h4>
+                            <p>В летнее время принимать солнечные ванны утром (до 11:00) или вечером (после 16:00), начиная с 5-10 минут.</p>
+                        </div>
+                        
+                        <div class="step-item">
+                            <h4>Основные правила</h4>
+                            <p>Постепенность, систематичность, учет индивидуальных особенностей ребенка. Прекращать процедуры при плохом самочувствии.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
+    </main>
 
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-sun"></i> Режим дня школьника</h2>
-            <p>Стабильный распорядок улучшает концентрацию, сон и физическое развитие.</p>
-            <table class="schedule-table">
-                <tr><th>Время</th><td>Действие</td></tr>
-                <tr><th>7:00</th><td>Подъём, утренняя зарядка (5 мин), умывание</td></tr>
-                <tr><th>7:30</th><td>Завтрак (горячее + фрукт)</td></tr>
-                <tr><th>8:30–14:30</th><td>Учёба в школе (перемены — активный отдых!)</td></tr>
-                <tr><th>15:00</th><td>Обед + отдых 30–40 мин</td></tr>
-                <tr><th>16:00–17:30</th><td>Прогулка / секция / подвижные игры</td></tr>
-                <tr><th>18:00</th><td>Ужин (не позднее чем за 2 ч до сна)</td></tr>
-                <tr><th>19:30–21:00</th><td>Подготовка к урокам + лёгкое чтение</td></tr>
-                <tr><th>21:00–21:30</th><td>Подготовка ко сну (душ, проветривание)</td></tr>
-                <tr><th>21:30</th><td>Сон (младшие классы — до 9 лет: 10–11 ч; старше — 9–10 ч)</td></tr>
-            </table>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-spine"></i> Профилактика нарушений осанки</h2>
-            <ul class="checklist">
-                <li class="allow">Следите за осанкой за партой: спина прямая, ноги на полу, тетрадь под углом</li>
-                <li class="allow">Упражнения «лодочка», «кошечка», «велосипед» лёжа — ежедневно по 5–7 мин</li>
-                <li class="allow">Жёсткий матрас и низкая подушка</li>
-                <li class="warn">Раз в год — осмотр у ортопеда</li>
-                <li class="deny">Длительное сидение в одной позе без перерывов</li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-shoe-prints"></i> Профилактика плоскостопия</h2>
-            <ul class="checklist">
-                <li class="allow">Хождение босиком по неровной поверхности (галька, трава, массажный коврик)</li>
-                <li class="allow">Упражнения: «пятка-носок», «перекаты», сбор полотенца пальцами ног</li>
-                <li class="allow">Обувь: супинатор, жёсткий задник, каблук 0.5–1 см</li>
-                <li class="warn">При плоскостопии — индивидуальные стельки по назначению врача</li>
-            </ul>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-snowflake"></i> Закаливание в семье</h2>
-            <p>❗ Начинайте **постепенно** и только при полном здоровье ребёнка!</p>
-            <div class="tips-grid">
-                <div class="tip-card">
-                    <h3><i class="fas fa-tint"></i> Обтирание</h3>
-                    <p>Тёплая → прохладная вода (30°C → 20°C за 2 недели). Начните с рук и лица.</p>
-                </div>
-                <div class="tip-card">
-                    <h3><i class="fas fa-shower"></i> Контрастный душ</h3>
-                    <p>Тепло (30–40 сек) → прохладно (15–20 сек). Повторить 3–5 раз. Заканчивать — прохладой.</p>
-                </div>
-                <div class="tip-card">
-                    <h3><i class="fas fa-icicles"></i> Хождение босиком</h3>
-                    <p>По комнате (утром/вечером), затем — по улице (летом по траве, осенью — по листьям).</p>
-                </div>
-                <div class="tip-card">
-                    <h3><i class="fas fa-wind"></i> Проветривание</h3>
-                    <p>Сон при открытой форточке (температура в комнате — не выше 18°C).</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title"><i class="fas fa-virus"></i> Профилактика ОРВИ и гриппа</h2>
-            <ul class="checklist">
-                <li class="allow">Вакцинация от гриппа — ежегодно (сентябрь–октябрь)</li>
-                <li class="allow">Витамин D — осенью/зимой (по назначению врача)</li>
-                <li class="allow">Правильное питание: овощи, фрукты, кисломолочные продукты</li>
-                <li class="allow">Проветривание в школе и дома — каждые 1.5–2 часа</li>
-                <li class="warn">Масочный режим в период эпидемии (если введён в школе)</li>
-            </ul>
-        </section>
-
-    </div>
-
-    <footer class="footer">
-        <p>© 2025 Саттарова Анастасия Владимировна | ТПИ им. Д.И. Менделеева</p>
-        <p>Материалы можно распечатать и повесить в детской комнате 🖨️</p>
-    </footer>
-
+    <script>
+        // Простая анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.category-card');
+            
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s, transform 0.6s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нормативные документы - Саттарова А.В.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-logo a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        /* Основной контент */
+        .main-content {
+            padding: 3rem 0;
+        }
+        
+        .section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text);
+        }
+        
+        .category-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .category-card h2 {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Документы */
+        .documents-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .document-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .document-item:hover {
+            background: #e3f2fd;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+        
+        .document-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            flex: 1;
+        }
+        
+        .document-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .document-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        /* Кнопки */
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Статусы документов */
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-updated {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .document-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .document-meta {
+                flex-wrap: wrap;
+            }
+            
+            .document-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Саттарова А.В.</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Главная</a></li>
+                <li><a href="methodology.html" class="nav-link">Методики</a></li>
+                <li><a href="students.html" class="nav-link">Ученикам</a></li>
+                <li><a href="parents.html" class="nav-link">Родителям</a></li>
+                <li><a href="documents.html" class="nav-link active">Документы</a></li>
+                <li><a href="gallery.html" class="nav-link">Галерея</a></li>
+                <li><a href="guestbook.html" class="nav-link">Вопросы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="section-title">Нормативно-правовое обеспечение</h1>
+            
+            <div class="category-grid">
+                <!-- Федеральный закон об образовании -->
+                <div class="category-card">
+                    <h2>📚 Федеральный закон РФ «Об образовании в РФ»</h2>
+                    <div class="documents-list">
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Федеральный закон от 29.12.2012 № 273-ФЗ «Об образовании в Российской Федерации»
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Принят: 29.12.2012</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Основной закон, регулирующий отношения в сфере образования. Определяет права и обязанности участников образовательного процесса, устанавливает правовые основы образования в России.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('fz_273')">
+                                    📄 Читать полный текст
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('fz_273')">
+                                    ⬇️ Скачать PDF
+                                </button>
+                                <button class="btn btn-outline" onclick="showChanges('fz_273')">
+                                    📋 Последние изменения
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Изменения в Федеральный закон «Об образовании в РФ» (2023-2024 гг.)
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-updated">Обновлен</span>
+                                    <span>Актуально на: 01.09.2024</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Последние изменения и дополнения в законодательство об образовании, касающиеся организации учебного процесса, аттестации педагогических работников и финансирования образования.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('fz_273_changes')">
+                                    📄 Обзор изменений
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('fz_273_changes')">
+                                    ⬇️ Скачать изменения
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ФГОС основного общего образования -->
+                <div class="category-card">
+                    <h2>🎓 ФГОС основного общего образования</h2>
+                    <div class="documents-list">
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    ФГОС основного общего образования (5-9 классы)
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Утвержден: 17.12.2010</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Федеральный государственный образовательный стандарт основного общего образования. Определяет требования к структуре, условиям реализации и результатам освоения образовательной программы.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('fgos_5_9')">
+                                    📄 Открыть стандарт
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('fgos_5_9')">
+                                    ⬇️ Скачать ФГОС
+                                </button>
+                                <button class="btn btn-outline" onclick="showRequirements('fgos_5_9')">
+                                    📊 Требования к результатам
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Примерная основная образовательная программа основного общего образования
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Рекомендовано</span>
+                                    <span>Обновлено: 2023 г.</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Примерная программа, разработанная в соответствии с ФГОС основного общего образования. Содержит учебные планы, программы по предметам и методические рекомендации.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('program_5_9')">
+                                    📄 Открыть программу
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('program_5_9')">
+                                    ⬇️ Скачать программу
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ФГОС среднего общего образования -->
+                <div class="category-card">
+                    <h2>🎓 ФГОС среднего общего образования</h2>
+                    <div class="documents-list">
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    ФГОС среднего общего образования (10-11 классы)
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Утвержден: 17.05.2012</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Федеральный государственный образовательный стандарт среднего общего образования. Устанавливает требования к результатам, структуре и условиям реализации образовательной программы.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('fgos_10_11')">
+                                    📄 Открыть стандарт
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('fgos_10_11')">
+                                    ⬇️ Скачать ФГОС
+                                </button>
+                                <button class="btn btn-outline" onclick="showRequirements('fgos_10_11')">
+                                    📊 Требования к результатам
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Примерная основная образовательная программа среднего общего образования
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Рекомендовано</span>
+                                    <span>Обновлено: 2023 г.</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Примерная программа для 10-11 классов, соответствующая ФГОС. Включает учебные планы для разных профилей обучения и программы по учебным предметам.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('program_10_11')">
+                                    📄 Открыть программу
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('program_10_11')">
+                                    ⬇️ Скачать программу
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительные нормативные документы -->
+                <div class="category-card">
+                    <h2>📋 Дополнительные нормативные документы</h2>
+                    <div class="documents-list">
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    СанПиН 2.4.2.2821-10 «Санитарно-эпидемиологические требования к условиям и организации обучения в общеобразовательных учреждениях»
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Обновлен: 2021 г.</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Санитарные правила и нормы, определяющие требования к помещениям, оборудованию, организации учебного процесса и физическому воспитанию в школах.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('sanpin')">
+                                    📄 Открыть СанПиН
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('sanpin')">
+                                    ⬇️ Скачать документ
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Профессиональный стандарт «Педагог»
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Утвержден: 18.10.2013</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Профессиональный стандарт, определяющий требования к квалификации, знаниям и умениям педагогических работников, включая учителей физической культуры.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('teacher_standard')">
+                                    📄 Открыть стандарт
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('teacher_standard')">
+                                    ⬇️ Скачать стандарт
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Приказ Минобрнауки России от 31.12.2015 № 1577 «О внесении изменений в ФГОС ООО»
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Принят: 31.12.2015</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Изменения в федеральный государственный образовательный стандарт основного общего образования, касающиеся реализации предметной области «Физическая культура».
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('order_1577')">
+                                    📄 Открыть приказ
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('order_1577')">
+                                    ⬇️ Скачать приказ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Локальные нормативные акты -->
+                <div class="category-card">
+                    <h2>🏫 Локальные нормативные акты</h2>
+                    <div class="documents-list">
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Положение о формах, периодичности и порядке текущего контроля успеваемости учащихся
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Принят: 2023 г.</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Локальный нормативный акт, регулирующий порядок проведения текущего контроля знаний и умений учащихся, включая нормативы по физической культуре.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('local_control')">
+                                    📄 Открыть положение
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('local_control')">
+                                    ⬇️ Скачать документ
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-item">
+                            <div class="document-header">
+                                <div class="document-title">
+                                    Правила внутреннего распорядка учащихся
+                                </div>
+                                <div class="document-meta">
+                                    <span class="status status-active">Действующий</span>
+                                    <span>Обновлен: 2024 г.</span>
+                                </div>
+                            </div>
+                            <div class="document-description">
+                                Локальный акт, устанавливающий права и обязанности учащихся, правила поведения в школе и на уроках физической культуры.
+                            </div>
+                            <div class="document-actions">
+                                <button class="btn btn-primary" onclick="openDocument('local_rules')">
+                                    📄 Открыть правила
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadDocument('local_rules')">
+                                    ⬇️ Скачать документ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Функции для работы с документами
+        function openDocument(docId) {
+            alert();
+        }
+
+        function downloadDocument(docId) {
+            alert();
+        }
+
+        function showChanges(docId) {
+            alert(`${docId}.`);
+        }
+
+        function showRequirements(docId) {
+            alert(` ${docId}`);
+        }
+
+        // Анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.document-item');
+            
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.6s, transform 0.6s';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
